@@ -1,0 +1,24 @@
+{
+  "name": "soraraw-scraper",
+  "version": "1.0.0",
+  "description": "CLI scraper for soraraw.net manga",
+  "main": "index.js",
+  "bin": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "npx pkg . --targets node18-win-x64 --output dist/soraraw-scraper.exe --compress GZip",
+    "build:portable": "node build-portable.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.0",
+    "sharp": "^0.33.0"
+  },
+  "pkg": {
+    "assets": [
+      "node_modules/@img/**/*",
+      "node_modules/sharp/**/*"
+    ],
+    "targets": ["node18-win-x64"],
+    "outputPath": "dist"
+  }
+}
